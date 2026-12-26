@@ -120,11 +120,12 @@
                 <p style="margin:0 0 16px; font-size:0.85rem; color:var(--text-muted);">
                   We never ask for demat passwords, OTPs, or client funds.
                 </p>
-                <form id="onboarding-form" style="display:flex; flex-direction:column; gap:12px;">
-                  <input type="text" required placeholder="Full Name (as per PAN)" class="search-input" style="border-radius:10px; width:100%;" />
-                  <input type="email" required placeholder="Email Address" class="search-input" style="border-radius:10px; width:100%;" />
-                  <input type="tel" required placeholder="Mobile Number (+91)" class="search-input" style="border-radius:10px; width:100%;" />
-                  <select class="search-input" style="border-radius:10px; width:100%;">
+                <form id="onboarding-form" name="mandate-enquiry" method="POST" data-netlify="true" style="display:flex; flex-direction:column; gap:12px;">
+                  <input type="hidden" name="form-name" value="mandate-enquiry" />
+                  <input type="text" name="full_name" required placeholder="Full Name (as per PAN)" class="search-input" style="border-radius:10px; width:100%;" />
+                  <input type="email" name="email" required placeholder="Email Address" class="search-input" style="border-radius:10px; width:100%;" />
+                  <input type="tel" name="phone" required placeholder="Mobile Number (+91)" class="search-input" style="border-radius:10px; width:100%;" />
+                  <select name="mandate" class="search-input" style="border-radius:10px; width:100%;">
                     <option value="elite-pro">Elite Pro Institutional Pass (₹34,999/yr)</option>
                     <option value="bo-beast">BO Beast VIP Desk (₹14,999/yr)</option>
                     <option value="swing-sniper">Swing Sniper Pro (₹19,999/yr)</option>

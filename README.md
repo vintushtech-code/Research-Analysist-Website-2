@@ -56,6 +56,20 @@ RA/
 
 ---
 
+## One-Step Deploy to Netlify
+
+This repository is **100% Netlify-ready** out of the box (`netlify.toml` + `netlify/functions/live-market.js` + Netlify Forms):
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/vintushtech-code/Research-Analysist-Website-2)
+
+- **Option A (1-Click GitHub Deploy):** Click the **Deploy to Netlify** button above (or connect `vintushtech-code/Research-Analysist-Website-2` in Netlify Dashboard). No build command is needed — `netlify.toml` automatically sets `publish = "."` and deploys `netlify/functions/live-market.js` to `/api/live-market`.
+- **Option B (Netlify CLI):**
+  ```bash
+  npx netlify-cli deploy --prod
+  ```
+
+---
+
 ## Quick Start (Run Locally with Live Prices)
 
 **Prerequisites:** Python 3.10+ (no external `pip` packages required).

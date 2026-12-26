@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vajra Equity Research — Private-Wealth Equity Research &amp; SEBI RA Portal</title>
+    <meta
+      name="description"
+      content="SEBI-registered independent equity research, watermarked dossiers, and Reg. 25 E-Sign audit trails crafted for private-wealth and disciplined retail investors."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+  </head>
+  <body data-page="home">
+    <div id="shared-header"></div>
+
+    <main>
+      <!-- 1. Swiss-Editorial Private Bank Hero -->
+      <section class="hero-editorial">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <span class="mandate-pill">SEBI REGISTERED RA · INH000048291 · FEE-ONLY</span>
+              <h1 class="hero-title">
+                Equity research engineered for
+                <span class="accent-italic">disciplined conviction.</span>
+              </h1>
+              <p class="hero-lead">
+                Independent Indian equity coverage, watermarked sector dossiers, and SEBI Reg. 25
+                E-Sign audit trails—built for private-wealth mandates without broker kickbacks or
+                market noise.
+              </p>
+              <div class="hero-actions">
+                <a href="vault.html" class="btn btn-primary">Explore Live Calls &rarr;</a>
+                <a href="desks.html" class="btn btn-outline">Compare Research Desks</a>
+              </div>
+
+              <div class="hero-metrics-box">
+                <div>
+                  <div class="hero-metric-val">₹4,280 Cr+</div>
+                  <div class="hero-metric-label">Advisory AUM Tracked</div>
+                </div>
+                <div>
+                  <div class="hero-metric-val">12,400+</div>
+                  <div class="hero-metric-label">Active Subscriber Mandates</div>
+                </div>
+                <div>
+                  <div class="hero-metric-val forest">&#10003; Reg. 25</div>
+                  <div class="hero-metric-label">Audit-Ready E-Sign Trail</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual-stack">
+              <div class="hero-image-card">
+                <img
+                  src="./assets/hero-editorial.jpg"
+                  alt="Minimalist architectural concrete and travertine private-bank atrium in natural daylight"
+                  loading="eager"
+                />
+              </div>
+              <div class="hero-feed-bar">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="avatar-stack" aria-hidden="true">
+                    <span class="avatar-chip" style="background:#0b5d4b; color:#ffffff;">SN</span>
+                    <span class="avatar-chip" style="background:#1d4ed8; color:#ffffff;">AD</span>
+                    <span class="avatar-chip" style="background:#f6f5f1; color:#101214;">RK</span>
+                  </div>
+                  <div>
+                    <div style="font-weight:700; font-size:0.88rem; color:#ffffff;">
+                      Institutional Desk Feed
+                    </div>
+                    <div style="font-size:0.75rem; color:#9ca3af;">
+                      NSE / BSE · Written Conviction Notes
+                    </div>
+                  </div>
+                </div>
+                <span class="alpha-pill">100% Fee-Only Model</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="desk-strip" id="hero-desk-strip"></div>
+        </div>
+      </section>
+
+      <!-- 2. Live Market Pulse & Momentum Calls Dashboard -->
+      <section class="section">
+        <div class="container">
+          <div class="indices-grid" id="market-indices"></div>
+
+          <div class="dashboard-split">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="serif-title" style="margin:0 0 4px; font-size:1.55rem;">
+                    Momentum Research Calls (Live Snapshot)
+                  </h2>
+                  <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+                    Click any row to inspect conviction thesis, entry zone, and hard stop-loss.
+                  </p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                  <span id="live-sync-badge" class="sebi-pill-mini">Syncing live prices...</span>
+                  <button type="button" id="refresh-live-btn" class="btn btn-outline" style="min-height:36px; padding:5px 12px; font-size:0.8rem;">
+                    &#8635; Refresh
+                  </button>
+                  <a href="vault.html" class="btn btn-outline" style="min-height:36px; padding:5px 14px; font-size:0.8rem;">
+                    View All 10 Calls &rarr;
+                  </a>
+                </div>
+              </div>
+
+              <div class="calls-list" id="home-calls-snapshot"></div>
+            </div>
+
+            <aside class="sidebar-stack">
+              <div class="membership-pass-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                  <span class="kicker" style="color:#34d399;">ACTIVE MEMBERSHIP</span>
+                  <span class="status-pill hit" style="background:#0b5d4b; color:#ffffff; border:0;">ELITE PRO</span>
+                </div>
+                <h3 class="serif-title" style="margin:0 0 8px; font-size:1.35rem;">Elite Pro Institutional Pass</h3>
+                <p style="margin:0 0 18px; font-size:0.86rem; color:#9ca3af;">
+                  Valid until 31 Dec 2027 · BO Beast, Swing Sniper &amp; Value Hunter all unlocked.
+                </p>
+                <a href="portal.html" class="btn btn-primary" style="width:100%;">Manage Membership &rarr;</a>
+              </div>
+
+              <div class="kyc-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                  <h3 style="margin:0; font-size:1.05rem;">Digital KYC &amp; E-Sign Consent</h3>
+                  <span class="status-pill hit">&#10003; Verified</span>
+                </div>
+                <div class="kv-row">
+                  <span style="color:var(--text-muted);">PAN Verification</span>
+                  <span class="mono" style="font-weight:700;">Verified (ABCDE••••F)</span>
+                </div>
+                <div class="kv-row">
+                  <span style="color:var(--text-muted);">Risk Profile</span>
+                  <span class="mono" style="font-weight:700;">Moderate-High (78/100)</span>
+                </div>
+                <div class="kv-row">
+                  <span style="color:var(--text-muted);">Agreement E-Sign</span>
+                  <span class="mono" style="font-weight:700;">18 Dec 2026, 10:42 IST</span>
+                </div>
+              </div>
+
+              <div class="audit-card">
+                <h3 style="margin:0 0 8px; font-size:1.05rem;">SEBI Reg. 25 Audit Shield</h3>
+                <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
+                  Timestamped research logs, suitability scoring, and watermarked dossier audit
+                  records built directly into the client workflow.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Asymmetric Editorial Philosophy Split -->
+      <section class="section" style="background:var(--bg-surface); border-block:1px solid var(--border-subtle);">
+        <div class="container editorial-split">
+          <div class="editorial-photo-frame">
+            <img
+              src="./assets/desk-research.jpg"
+              alt="Overhead editorial view of bound ivory-paper equity dossiers on a dark slate research desk"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <span class="kicker">RESEARCH METHODOLOGY</span>
+            <h2 class="section-title">Balance-Sheet Forensics Meets Stage-2 Structure</h2>
+            <p class="section-subtitle" style="margin-bottom:20px;">
+              We reject unverified market chatter. Every idea passes a dual filter: cash-flow
+              integrity and governance screening on the fundamental side, paired with institutional
+              accumulation footprints on the technical side.
+            </p>
+            <div class="grid-2" style="gap:16px;">
+              <div style="padding:16px; border-radius:12px; background:var(--bg-canvas); border:1px solid var(--border-subtle);">
+                <div class="kicker" style="margin-bottom:6px;">01 · FUNDAMENTAL</div>
+                <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+                  ROCE decomposition, CFO-to-PAT conversion, and working-capital stress checks before
+                  any initiation note.
+                </p>
+              </div>
+              <div style="padding:16px; border-radius:12px; background:var(--bg-canvas); border:1px solid var(--border-subtle);">
+                <div class="kicker" style="margin-bottom:6px;">02 · RISK CONTROL</div>
+                <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+                  Pre-defined entry zones, explicit invalidation levels (Hard SL), and strict
+                  position-sizing bands.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Sector Coverage Matrix -->
+      <section class="section">
+        <div class="container">
+          <div style="margin-bottom:28px;">
+            <span class="kicker">ACTIVE COVERAGE UNIVERSE</span>
+            <h2 class="section-title">Sectors &amp; Structural Themes Tracked</h2>
+            <p class="section-subtitle">
+              Focused coverage across 6 high-ROCE Indian industrial, healthcare, financial, and
+              digital engineering verticals.
+            </p>
+          </div>
+          <div class="panel-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Sector Vertical</th>
+                  <th>Representative Coverage</th>
+                  <th>Desk Stance</th>
+                  <th>Active Ideas</th>
+                </tr>
+              </thead>
+              <tbody id="home-sector-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 6-Step Transparent Onboarding Process -->
+      <section class="section" style="background:var(--bg-surface); border-block:1px solid var(--border-subtle);">
+        <div class="container">
+          <div style="margin-bottom:32px;">
+            <span class="kicker">TRANSPARENT WORKFLOW</span>
+            <h2 class="section-title">How Our Research Mandate Works</h2>
+            <p class="section-subtitle">
+              From KRA KYC verification and MITC E-Sign to written conviction notes—you retain
+              100% control of your capital and demat execution.
+            </p>
+          </div>
+          <div class="grid-3" id="home-process"></div>
+        </div>
+      </section>
+
+      <!-- 6. Testimonials + FAQ Split -->
+      <section class="section">
+        <div class="container">
+          <div style="margin-bottom:28px;">
+            <span class="kicker">SUBSCRIBER PERSPECTIVES</span>
+            <h2 class="section-title">Trusted by Disciplined Investors</h2>
+          </div>
+          <div class="grid-3" id="home-testimonials" style="margin-bottom:56px;"></div>
+
+          <div class="editorial-split" style="align-items:start;">
+            <div>
+              <span class="kicker">FREQUENTLY ASKED</span>
+              <h2 class="section-title">Clarity Before You Subscribe</h2>
+              <p class="section-subtitle">
+                Straight answers on our fee-only structure, SEBI KYC mandate, and risk-management
+                rules.
+              </p>
+            </div>
+            <div class="accordion-list" id="home-faqs"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="shared-footer"></div>
+
+    <div class="modal-backdrop" id="thesis-modal-backdrop" role="dialog" aria-modal="true" aria-label="Research Call Details">
+      <div class="modal-dialog" id="thesis-modal-body"></div>
+    </div>
+
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>

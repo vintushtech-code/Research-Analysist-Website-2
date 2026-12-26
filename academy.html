@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vajra Academy — Structured Equity &amp; Risk Mentorship</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+  </head>
+  <body data-page="academy">
+    <div id="shared-header"></div>
+
+    <main>
+      <section class="subpage-hero">
+        <div class="container">
+          <span class="kicker">VAJRA ACADEMY · INVESTOR EDUCATION</span>
+          <h1 class="section-title" style="color:#ffffff;">From Retail Noise to Institutional Process</h1>
+          <p>
+            Vocational equity research tracks covering balance-sheet forensics, multi-timeframe
+            stage analysis, and portfolio risk control. Strictly educational—separated from paid RA
+            advisory calls.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="grid-3" id="academy-courses-grid"></div>
+        </div>
+      </section>
+
+      <!-- Lead Faculty & Research Library Split -->
+      <section class="section" style="background:var(--bg-surface); border-block:1px solid var(--border-subtle);">
+        <div class="container editorial-split">
+          <div>
+            <span class="kicker">LEAD FACULTY · PRINCIPAL OFFICER</span>
+            <h2 class="section-title">Learn Directly From the Research Desk</h2>
+            <p class="section-subtitle" style="margin-bottom:18px;">
+              Led by <strong>Siddharth Narayanan</strong> (NISM-Series-XV certified, 11+ years in
+              Indian institutional equity research), every cohort works through real Indian annual
+              reports, SEBI filings, and live stage-2 breakouts—never synthetic textbook examples.
+            </p>
+            <ul class="check-list">
+              <li>Next Cohort Starts: <strong>12 January 2027</strong> (Weekend Live + Recorded)</li>
+              <li>Includes institutional DCF, Working Capital &amp; Position-Sizing templates</li>
+              <li>Strict firewall: Academy sessions never solicit or pitch paid advisory tips</li>
+            </ul>
+          </div>
+          <div class="editorial-photo-frame">
+            <img
+              src="./assets/boardroom.jpg"
+              alt="Private-wealth research library and walnut conference table in natural daylight"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Week-by-Week Syllabus -->
+      <section class="section">
+        <div class="container">
+          <div style="margin-bottom:24px;">
+            <span class="kicker">CURRICULUM ARCHITECTURE</span>
+            <h2 class="section-title">12-Week Fellowship Syllabus</h2>
+            <p class="section-subtitle">
+              Expand any module below to inspect the exact accounting, technical, and portfolio
+              construction frameworks covered.
+            </p>
+          </div>
+          <div class="accordion-list" id="academy-syllabus"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="shared-footer"></div>
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>

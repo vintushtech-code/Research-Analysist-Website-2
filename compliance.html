@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEBI Compliance &amp; Disclosures — Vajra Equity Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+  </head>
+  <body data-page="compliance">
+    <div id="shared-header"></div>
+
+    <main>
+      <section class="subpage-hero">
+        <div class="container">
+          <span class="kicker">REGULATORY TRANSPARENCY · SEBI RA</span>
+          <h1 class="section-title" style="color:#ffffff;">Compliance, Investor Charter &amp; Grievances</h1>
+          <p>
+            Mandatory statutory disclosures under SEBI (Research Analysts) Regulations, 2014,
+            including registration particulars, monthly and annual investor complaints, MITC, and
+            SCORES / SmartODR escalation links.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="particulars">
+        <div class="container" style="display:flex; flex-direction:column; gap:36px;">
+          <div class="panel-card">
+            <span class="kicker">REGISTRATION</span>
+            <h2 class="serif-title" style="margin:6px 0 18px; font-size:1.5rem;">Registration and Regulatory Particulars</h2>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Particular</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="compliance-particulars-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel-card" id="complaints">
+            <span class="kicker">INVESTOR GRIEVANCES · NOV 2026</span>
+            <h2 class="serif-title" style="margin:6px 0 18px; font-size:1.5rem;">Monthly Investor Complaints Data</h2>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Received From</th>
+                  <th>Pending Start</th>
+                  <th>Received</th>
+                  <th>Resolved</th>
+                  <th>Total Pending</th>
+                  <th>Pending &gt; 3M</th>
+                  <th>Avg Days</th>
+                </tr>
+              </thead>
+              <tbody id="compliance-complaints-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel-card">
+            <span class="kicker">ANNUAL TREND</span>
+            <h2 class="serif-title" style="margin:6px 0 18px; font-size:1.5rem;">Annual Complaints Disposal Trend</h2>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Financial Year</th>
+                  <th>Carried Forward</th>
+                  <th>Received</th>
+                  <th>Resolved</th>
+                  <th>Pending</th>
+                </tr>
+              </thead>
+              <tbody id="compliance-annual-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" id="charter">
+            <article class="feature-card">
+              <span class="kicker">INVESTOR CHARTER</span>
+              <h3 class="serif-title" style="margin:0; font-size:1.4rem;">Vision, Mission &amp; Investor Rights</h3>
+              <ul class="check-list">
+                <li>Invest with knowledge &amp; safety through unbiased, conflict-free research.</li>
+                <li>Publish clear research reports with disclosed financial interests, if any.</li>
+                <li>Never guarantee assured returns or solicit demat/trading credentials.</li>
+                <li>Timely grievance redressal within 21 calendar days via SEBI SCORES / SmartODR.</li>
+              </ul>
+            </article>
+
+            <article class="feature-card" id="mitc">
+              <span class="kicker">MITC &amp; ESCALATION</span>
+              <h3 class="serif-title" style="margin:0; font-size:1.4rem;">Most Important Terms &amp; Escalation Matrix</h3>
+              <ul class="check-list">
+                <li><strong>Level 1:</strong> Grievance Officer — Ananya Deshmukh (grievances@vajraresearch.in)</li>
+                <li><strong>Level 2:</strong> Principal Officer — Siddharth Narayanan (desk@vajraresearch.in)</li>
+                <li><strong>Level 3:</strong> SEBI SCORES &amp; SmartODR Online Dispute Resolution</li>
+              </ul>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+                <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" class="btn btn-outline">SEBI SCORES &nearr;</a>
+                <a href="https://smartodr.in/" target="_blank" rel="noopener" class="btn btn-outline">SmartODR Portal &nearr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="shared-footer"></div>
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>

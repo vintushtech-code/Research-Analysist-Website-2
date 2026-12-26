@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Calls &amp; Research Vault — Vajra Equity Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+  </head>
+  <body data-page="vault">
+    <div id="shared-header"></div>
+
+    <main>
+      <section class="subpage-hero">
+        <div class="container">
+          <span class="kicker">INSTITUTIONAL CALL TERMINAL</span>
+          <h1 class="section-title" style="color:#ffffff;">Live Calls &amp; Research Vault</h1>
+          <p>
+            Every recommendation is issued in writing with explicit entry zones, target prices, hard
+            stop-losses, and archived conviction dossiers.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <!-- Performance & Risk Summary Strip -->
+          <div class="indices-grid" style="margin-bottom:28px;">
+            <div class="index-card">
+              <div class="index-symbol">CLOSED CALLS (FY26–27)</div>
+              <div class="index-price">68.4%</div>
+              <div class="index-meta">Historical Target Hit Rate (Illustrative)</div>
+            </div>
+            <div class="index-card">
+              <div class="index-symbol">AVERAGE RISK : REWARD</div>
+              <div class="index-price">1 : 2.4</div>
+              <div class="index-meta">Asymmetric Payoff Mandate</div>
+            </div>
+            <div class="index-card">
+              <div class="index-symbol">AVG SWING HORIZON</div>
+              <div class="index-price">34 Days</div>
+              <div class="index-meta">BO Beast &amp; Swing Sniper</div>
+            </div>
+            <div class="index-card">
+              <div class="index-symbol">PUBLISHED DOSSIERS</div>
+              <div class="index-price">42 Reports</div>
+              <div class="index-meta">Watermarked PDF Archive</div>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-pills" role="group" aria-label="Filter research calls">
+              <button type="button" class="filter-pill active" data-vault-filter="ALL">All Calls</button>
+              <button type="button" class="filter-pill" data-vault-filter="Open">Open</button>
+              <button type="button" class="filter-pill" data-vault-filter="Target Hit">Target Hit</button>
+              <button type="button" class="filter-pill" data-vault-filter="Stop-Loss Hit">Stop-Loss Hit</button>
+              <button type="button" class="filter-pill" data-vault-filter="BO Beast">BO Beast</button>
+              <button type="button" class="filter-pill" data-vault-filter="Swing Sniper">Swing Sniper</button>
+              <button type="button" class="filter-pill" data-vault-filter="Value Hunter">Value Hunter</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <span id="live-sync-badge" class="sebi-pill-mini">Syncing live prices...</span>
+              <button type="button" id="refresh-live-btn" class="btn btn-outline" style="min-height:38px; padding:6px 12px; font-size:0.8rem;">
+                &#8635; Refresh
+              </button>
+              <input
+                type="search"
+                id="vault-search"
+                class="search-input"
+                placeholder="Search symbol, company, or sector..."
+                aria-label="Search research calls"
+              />
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="calls-list" id="vault-calls-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="background:var(--bg-surface); border-top:1px solid var(--border-subtle);">
+        <div class="container">
+          <div style="margin-bottom:28px;">
+            <span class="kicker">WATERMARKED DOSSIERS</span>
+            <h2 class="section-title">Sector Deep-Dives &amp; Initiation Notes</h2>
+            <p class="section-subtitle">
+              Long-form institutional research notes stamped with client-specific watermarks and
+              archived under SEBI Reg. 25.
+            </p>
+          </div>
+          <div class="grid-3" id="vault-dossiers-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="shared-footer"></div>
+
+    <div class="modal-backdrop" id="thesis-modal-backdrop" role="dialog" aria-modal="true" aria-label="Research Call Details">
+      <div class="modal-dialog" id="thesis-modal-body"></div>
+    </div>
+
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>

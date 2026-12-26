@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client Portal &amp; KYC Onboarding — Vajra Equity Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+  </head>
+  <body data-page="portal">
+    <div id="shared-header"></div>
+
+    <main>
+      <section class="subpage-hero">
+        <div class="container">
+          <span class="kicker">CLIENT WORKSPACE &amp; ONBOARDING</span>
+          <h1 class="section-title" style="color:#ffffff;">Digital KYC, MITC E-Sign &amp; Audit Trail</h1>
+          <p>
+            Inspect your active research mandate, CVL KRA verification status, signed compliance
+            documents, and SEBI Reg. 25 timestamped audit records—or initiate a new client
+            onboarding enquiry below.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="indices-grid" style="margin-bottom:28px;">
+            <div class="index-card">
+              <div class="index-symbol">MANDATE TIER</div>
+              <div class="index-price">Elite Pro</div>
+              <div class="index-meta">All 3 Desks Unlocked · Valid Dec 2027</div>
+            </div>
+            <div class="index-card">
+              <div class="index-symbol">KRA KYC STATUS</div>
+              <div class="index-price" style="color:var(--accent-primary);">Verified</div>
+              <div class="index-meta">CVL KRA · PAN ABCDE••••F</div>
+            </div>
+            <div class="index-card">
+              <div class="index-symbol">SUITABILITY SCORE</div>
+              <div class="index-price">78 / 100</div>
+              <div class="index-meta">Moderate-High Risk Appetite</div>
+            </div>
+            <div class="index-card">
+              <div class="index-symbol">SIGNED AGREEMENTS</div>
+              <div class="index-price">3 Docs</div>
+              <div class="index-meta">MITC, Service Terms &amp; Risk Profile</div>
+            </div>
+          </div>
+
+          <div class="dashboard-split">
+            <div style="display:flex; flex-direction:column; gap:24px; min-width:0;">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="serif-title" style="margin:0 0 4px; font-size:1.45rem;">SEBI Reg. 25 Audit Trail</h2>
+                    <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+                      Immutable log of client consent, issued calls, and compliance disclosures.
+                    </p>
+                  </div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>Ref ID</th>
+                      <th>Event</th>
+                      <th>Digest</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="portal-audit-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="panel-card">
+                <h2 class="serif-title" style="margin:0 0 14px; font-size:1.4rem;">Client Document Vault</h2>
+                <div class="grid-2" style="gap:14px;">
+                  <div style="padding:14px; border-radius:10px; border:1px solid var(--border-subtle);">
+                    <div class="kicker">SIGNED · 18 DEC 2026</div>
+                    <div style="font-weight:700; margin:4px 0;">MITC &amp; Client Service Agreement</div>
+                    <div class="mono" style="font-size:0.78rem; color:var(--text-muted);">Aadhaar E-Sign · Ref #MITC-88412</div>
+                  </div>
+                  <div style="padding:14px; border-radius:10px; border:1px solid var(--border-subtle);">
+                    <div class="kicker">VERIFIED · CVL KRA</div>
+                    <div style="font-weight:700; margin:4px 0;">KRA KYC &amp; Suitability Dossier</div>
+                    <div class="mono" style="font-size:0.78rem; color:var(--text-muted);">Risk Band: Moderate-High (78/100)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="sidebar-stack">
+              <div class="membership-pass-card">
+                <span class="kicker" style="color:#34d399;">ACTIVE MEMBERSHIP</span>
+                <h3 class="serif-title" style="margin:8px 0; font-size:1.35rem;">Elite Pro Institutional Pass</h3>
+                <p style="margin:0 0 14px; font-size:0.86rem; color:#9ca3af;">
+                  Valid until 31 Dec 2027 · All 3 Desks Unlocked
+                </p>
+                <div class="kv-row" style="border-color:rgba(255,255,255,0.1);">
+                  <span style="color:#9ca3af;">KRA Status</span>
+                  <span class="mono" style="color:#34d399; font-weight:700;">CVL KRA Verified</span>
+                </div>
+                <div class="kv-row" style="border-color:rgba(255,255,255,0.1);">
+                  <span style="color:#9ca3af;">Suitability Score</span>
+                  <span class="mono" style="font-weight:700;">78 / 100</span>
+                </div>
+              </div>
+
+              <div class="panel-card" id="onboarding">
+                <h3 class="serif-title" style="margin:0 0 6px; font-size:1.3rem;">Start New Mandate Enquiry</h3>
+                <p style="margin:0 0 16px; font-size:0.85rem; color:var(--text-muted);">
+                  We never ask for demat passwords, OTPs, or client funds.
+                </p>
+                <form id="onboarding-form" style="display:flex; flex-direction:column; gap:12px;">
+                  <input type="text" required placeholder="Full Name (as per PAN)" class="search-input" style="border-radius:10px; width:100%;" />
+                  <input type="email" required placeholder="Email Address" class="search-input" style="border-radius:10px; width:100%;" />
+                  <input type="tel" required placeholder="Mobile Number (+91)" class="search-input" style="border-radius:10px; width:100%;" />
+                  <select class="search-input" style="border-radius:10px; width:100%;">
+                    <option value="elite-pro">Elite Pro Institutional Pass (₹34,999/yr)</option>
+                    <option value="bo-beast">BO Beast VIP Desk (₹14,999/yr)</option>
+                    <option value="swing-sniper">Swing Sniper Pro (₹19,999/yr)</option>
+                    <option value="value-hunter">Value Hunter Mandate (₹17,999/yr)</option>
+                    <option value="academy">Vajra Academy Fellowship (₹42,500)</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Request KRA &amp; MITC Link &rarr;</button>
+                </form>
+                <div id="onboarding-status" style="display:none; margin-top:12px; padding:12px; border-radius:10px; background:var(--status-bull-bg); color:var(--status-bull); font-size:0.85rem; font-weight:600;"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="shared-footer"></div>
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>

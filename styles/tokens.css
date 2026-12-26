@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Vajra Equity Research — v2 Swiss-Editorial Private Bank Tokens
+   Zero Gold / Zero Amber / Zero AI Gradients
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Accessibility Font Scale Base */
+  --base-font-size: 16px;
+
+  /* Flagship Carbon Ink Surfaces (Hero, Contrast Panels & Dark Mode) */
+  --carbon-bg: #101214;
+  --carbon-surface: #171a1f;
+  --carbon-surface-alt: #1f232a;
+  --carbon-border: rgba(255, 255, 255, 0.1);
+  --carbon-text: #f6f5f1;
+  --carbon-muted: #9ca3af;
+
+  /* Light Editorial Surfaces (Default) */
+  --bg-canvas: #f6f5f1;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #edece6;
+  --bg-header: rgba(255, 255, 255, 0.94);
+  --border-subtle: #e2e0d8;
+  --border-strong: #c8c4b8;
+
+  --text-primary: #101214;
+  --text-secondary: #43474f;
+  --text-muted: #6b707a;
+
+  /* Institutional Brand Accents (Deep Forest Green + Cobalt Ink) */
+  --accent-primary: #0b5d4b;
+  --accent-primary-hover: #084739;
+  --accent-primary-text: #ffffff;
+  --accent-primary-soft: rgba(11, 93, 75, 0.1);
+
+  --accent-cobalt: #1d4ed8;
+  --accent-cobalt-soft: rgba(29, 78, 216, 0.09);
+
+  /* Semantic Market Status */
+  --status-bull: #0b5d4b;
+  --status-bull-bright: #10b981;
+  --status-bull-bg: #e6f4f0;
+  --status-bear: #b91c1c;
+  --status-bear-bg: #fef2f2;
+
+  /* Layout & Radii */
+  --container-max: 1360px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 9999px;
+
+  /* Subtle Editorial Elevation */
+  --shadow-sm: 0 1px 2px rgba(16, 18, 20, 0.04);
+  --shadow-md: 0 10px 26px -6px rgba(16, 18, 20, 0.08);
+  --shadow-lg: 0 22px 44px -14px rgba(16, 18, 20, 0.18);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark Mode Overrides */
+html[data-theme="dark"] {
+  --bg-canvas: #101214;
+  --bg-surface: #171a1f;
+  --bg-surface-alt: #1f232a;
+  --bg-header: rgba(16, 18, 20, 0.95);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --text-primary: #f6f5f1;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+
+  --accent-primary: #148068;
+  --accent-primary-hover: #0f6854;
+  --accent-primary-soft: rgba(20, 128, 104, 0.18);
+
+  --accent-cobalt: #60a5fa;
+  --accent-cobalt-soft: rgba(96, 165, 250, 0.14);
+
+  --status-bull: #34d399;
+  --status-bull-bg: rgba(16, 185, 129, 0.15);
+  --status-bear: #f87171;
+  --status-bear-bg: rgba(239, 68, 68, 0.15);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Accessibility Font Size Controls */
+html[data-font-size="sm"] {
+  --base-font-size: 14px;
+}
+html[data-font-size="md"] {
+  --base-font-size: 16px;
+}
+html[data-font-size="lg"] {
+  --base-font-size: 18px;
+}

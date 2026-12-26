@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="md">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Desks &amp; Pricing — Vajra Equity Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+  </head>
+  <body data-page="desks">
+    <div id="shared-header"></div>
+
+    <main>
+      <section class="subpage-hero">
+        <div class="container">
+          <span class="kicker">FEE-ONLY RESEARCH MANDATES</span>
+          <h1 class="section-title" style="color:#ffffff;">Institutional Research Desks</h1>
+          <p>
+            100% independent equity coverage funded solely by transparent subscriber fees. Zero
+            brokerage kickbacks, zero profit-sharing, and mandatory KRA KYC before activation.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="filter-bar">
+            <div>
+              <h2 class="serif-title" style="margin:0; font-size:1.5rem;">Select Billing Tenure</h2>
+              <span style="font-size:0.86rem; color:var(--text-muted);">All plans include Reg. 25 audit logs &amp; written rationale.</span>
+            </div>
+            <div class="filter-pills" role="group" aria-label="Billing tenure">
+              <button type="button" class="filter-pill" data-billing="quarter">Quarterly</button>
+              <button type="button" class="filter-pill" data-billing="half">Semi-Annual</button>
+              <button type="button" class="filter-pill active" data-billing="annual">Annual (Best Value)</button>
+            </div>
+          </div>
+
+          <div class="grid-3" id="desks-pricing-grid"></div>
+
+          <div class="membership-pass-card" style="margin-top:32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+            <div>
+              <span class="kicker" style="color:#34d399;">ALL-ACCESS INSTITUTIONAL PASS</span>
+              <h3 class="serif-title" style="margin:6px 0; font-size:1.6rem;">Elite Pro — Unlock All 3 Research Desks</h3>
+              <p style="margin:0; color:#9ca3af; font-size:0.9rem; max-width:56ch;">
+                Includes BO Beast VIP Desk, Swing Sniper Pro, Value Hunter Mandate, plus Special
+                Situations &amp; Demerger notes for ₹34,999/year.
+              </p>
+            </div>
+            <a href="portal.html#onboarding" class="btn btn-primary">Activate Elite Pro &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Desk Comparison Matrix -->
+      <section class="section" style="background:var(--bg-surface); border-block:1px solid var(--border-subtle);">
+        <div class="container">
+          <div style="margin-bottom:24px;">
+            <span class="kicker">SIDE-BY-SIDE SPECIFICATION</span>
+            <h2 class="section-title">Mandate Comparison Matrix</h2>
+          </div>
+          <div class="panel-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>BO Beast</th>
+                  <th>Swing Sniper</th>
+                  <th>Value Hunter</th>
+                  <th>Elite Pro</th>
+                </tr>
+              </thead>
+              <tbody id="desks-matrix-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Suitability & Trade Lifecycle -->
+      <section class="section">
+        <div class="container grid-2">
+          <article class="feature-card">
+            <span class="kicker">SUITABILITY FILTER</span>
+            <h3 class="serif-title" style="margin:0; font-size:1.45rem;">Who This Is Built For</h3>
+            <ul class="check-list">
+              <li>Self-directed investors executing in their own demat accounts.</li>
+              <li>Participants who respect pre-defined hard stop-losses and position sizing.</li>
+              <li>Long-term wealth builders seeking institutional balance-sheet dossiers.</li>
+              <li>Investors who value SEBI Reg. 25 audit trails over unverified social tips.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <span class="kicker">TRADE LIFECYCLE</span>
+            <h3 class="serif-title" style="margin:0; font-size:1.45rem;">How Every Call Is Managed</h3>
+            <ul class="check-list">
+              <li><strong>1. Initiation Note:</strong> Written thesis, entry zone, target, and hard SL.</li>
+              <li><strong>2. Active Tracking:</strong> Quarterly earnings &amp; price-action alerts.</li>
+              <li><strong>3. Trailing Stop Update:</strong> Locking in gains as targets approach.</li>
+              <li><strong>4. Formal Closure:</strong> Timestamped exit note archived in Reg. 25 log.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="shared-footer"></div>
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>

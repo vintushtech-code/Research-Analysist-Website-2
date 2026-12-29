@@ -3,11 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vajra Equity Research — Private-Wealth Equity Research &amp; SEBI RA Portal</title>
+    <title>SEBI Research Analyst (RA) Website Demo | Built by vintushtech</title>
     <meta
       name="description"
-      content="SEBI-registered independent equity research, watermarked dossiers, and Reg. 25 E-Sign audit trails crafted for private-wealth and disciplined retail investors."
+      content="SEBI Research Analyst (RA) website demo featuring Investor Charter, SCORES / SMART ODR links, research call archive, and client portal UI. Built by vintushtech."
     />
+    <meta property="og:title" content="SEBI Research Analyst (RA) Website Demo | Built by vintushtech" />
+    <meta
+      property="og:description"
+      content="SEBI Research Analyst (RA) website demo with Investor Charter, SCORES / SMART ODR disclosures, research desks, and client portal workflows by vintushtech."
+    />
+    <meta property="og:image" content="https://vintushtech.com/static/website/images/favicon-64.png" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/x-icon" href="https://vintushtech.com/static/website/images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="64x64" href="https://vintushtech.com/static/website/images/favicon-64.png" />
+    <link rel="apple-touch-icon" href="https://vintushtech.com/static/website/images/favicon-64.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,42 +32,45 @@
     <div id="shared-header"></div>
 
     <main>
-      <!-- 1. Swiss-Editorial Private Bank Hero -->
+      <!-- 1. Swiss-Editorial RA Hero -->
       <section class="hero-editorial">
         <div class="container">
           <div class="hero-grid">
             <div>
-              <span class="mandate-pill">SEBI REGISTERED RA · INH000048291 · FEE-ONLY</span>
+              <div class="vt-eyebrow-row">
+                <span class="mandate-pill">SEBI RA DEMO · INH000048291</span>
+                <a href="https://vintushtech.com/" target="_blank" rel="noopener noreferrer" class="vt-badge">Built by vintushtech &nearr;</a>
+              </div>
               <h1 class="hero-title">
-                Equity research engineered for
+                Equity research built for
                 <span class="accent-italic">disciplined conviction.</span>
               </h1>
               <p class="hero-lead">
-                Independent Indian equity coverage, watermarked sector dossiers, and SEBI Reg. 25
-                E-Sign audit trails—built for private-wealth mandates without broker kickbacks or
-                market noise.
+                Independent Indian equity coverage, watermarked research dossiers, and Reg. 25
+                compliance logs - structured in a fast, transparent fee-only RA portal.
               </p>
               <div class="hero-actions">
-                <a href="vault.html" class="btn btn-primary">Explore Live Calls &rarr;</a>
-                <a href="desks.html" class="btn btn-outline">Compare Research Desks</a>
+                <a href="vault.html" class="btn btn-primary">Explore Sample Calls &rarr;</a>
+                <a href="https://vintushtech.com/contact/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Build This for Your Firm</a>
               </div>
 
               <div class="hero-metrics-box">
                 <div>
                   <div class="hero-metric-val">₹4,280 Cr+</div>
-                  <div class="hero-metric-label">Advisory AUM Tracked</div>
+                  <div class="hero-metric-label">Sample AUM Tracked</div>
                 </div>
                 <div>
                   <div class="hero-metric-val">12,400+</div>
-                  <div class="hero-metric-label">Active Subscriber Mandates</div>
+                  <div class="hero-metric-label">Illustrative Mandates</div>
                 </div>
                 <div>
                   <div class="hero-metric-val forest">&#10003; Reg. 25</div>
-                  <div class="hero-metric-label">Audit-Ready E-Sign Trail</div>
+                  <div class="hero-metric-label">Audit-Ready E-Sign UI</div>
                 </div>
               </div>
             </div>
 
+            <!-- Hero Architectural Image -->
             <div class="hero-visual-stack">
               <div class="hero-image-card">
                 <img
@@ -66,23 +79,20 @@
                   loading="eager"
                 />
               </div>
+
               <div class="hero-feed-bar">
                 <div style="display:flex; align-items:center; gap:12px;">
                   <div class="avatar-stack" aria-hidden="true">
                     <span class="avatar-chip" style="background:#0b5d4b; color:#ffffff;">SN</span>
                     <span class="avatar-chip" style="background:#1d4ed8; color:#ffffff;">AD</span>
-                    <span class="avatar-chip" style="background:#f6f5f1; color:#101214;">RK</span>
+                    <span class="avatar-chip" style="background:#f6f5f1; color:#101214;">VT</span>
                   </div>
                   <div>
-                    <div style="font-weight:700; font-size:0.88rem; color:#ffffff;">
-                      Institutional Desk Feed
-                    </div>
-                    <div style="font-size:0.75rem; color:#9ca3af;">
-                      NSE / BSE · Written Conviction Notes
-                    </div>
+                    <div style="font-weight:700; font-size:0.86rem; color:#ffffff;">Research Desk Feed</div>
+                    <div style="font-size:0.74rem; color:#9ca3af;">NSE / BSE · Written Conviction Notes</div>
                   </div>
                 </div>
-                <span class="alpha-pill">100% Fee-Only Model</span>
+                <span class="alpha-pill">100% Fee-Only Demo</span>
               </div>
             </div>
           </div>
@@ -91,7 +101,7 @@
         </div>
       </section>
 
-      <!-- 2. Live Market Pulse & Momentum Calls Dashboard -->
+      <!-- 2. Market Snapshot & Momentum Calls -->
       <section class="section">
         <div class="container">
           <div class="indices-grid" id="market-indices"></div>
@@ -100,20 +110,20 @@
             <div class="panel-card">
               <div class="panel-head">
                 <div>
-                  <h2 class="serif-title" style="margin:0 0 4px; font-size:1.55rem;">
-                    Momentum Research Calls (Live Snapshot)
+                  <h2 class="serif-title" style="margin:0 0 4px; font-size:1.5rem;">
+                    Research Calls Snapshot
                   </h2>
-                  <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
-                    Click any row to inspect conviction thesis, entry zone, and hard stop-loss.
+                  <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">
+                    Select any row to inspect entry zone, thesis summary, and hard stop-loss.
                   </p>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-                  <span id="live-sync-badge" class="sebi-pill-mini">Syncing live prices...</span>
+                  <span id="live-sync-badge" class="sebi-pill-mini">Illustrative Snapshot</span>
                   <button type="button" id="refresh-live-btn" class="btn btn-outline" style="min-height:36px; padding:5px 12px; font-size:0.8rem;">
                     &#8635; Refresh
                   </button>
                   <a href="vault.html" class="btn btn-outline" style="min-height:36px; padding:5px 14px; font-size:0.8rem;">
-                    View All 10 Calls &rarr;
+                    All 10 Calls &rarr;
                   </a>
                 </div>
               </div>
@@ -124,40 +134,39 @@
             <aside class="sidebar-stack">
               <div class="membership-pass-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                  <span class="kicker" style="color:#34d399;">ACTIVE MEMBERSHIP</span>
+                  <span class="kicker" style="color:#34d399;">SAMPLE MEMBERSHIP</span>
                   <span class="status-pill hit" style="background:#0b5d4b; color:#ffffff; border:0;">ELITE PRO</span>
                 </div>
-                <h3 class="serif-title" style="margin:0 0 8px; font-size:1.35rem;">Elite Pro Institutional Pass</h3>
-                <p style="margin:0 0 18px; font-size:0.86rem; color:#9ca3af;">
-                  Valid until 31 Dec 2027 · BO Beast, Swing Sniper &amp; Value Hunter all unlocked.
+                <h3 class="serif-title" style="margin:0 0 8px; font-size:1.3rem;">Elite Pro Research Pass</h3>
+                <p style="margin:0 0 16px; font-size:0.85rem; color:#9ca3af;">
+                  Valid until 31 Dec 2027 · Includes BO Beast, Swing Sniper, and Value Hunter desks.
                 </p>
-                <a href="portal.html" class="btn btn-primary" style="width:100%;">Manage Membership &rarr;</a>
+                <a href="portal.html" class="btn btn-primary" style="width:100%;">Open Client Portal &rarr;</a>
               </div>
 
               <div class="kyc-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                  <h3 style="margin:0; font-size:1.05rem;">Digital KYC &amp; E-Sign Consent</h3>
-                  <span class="status-pill hit">&#10003; Verified</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <h3 style="margin:0; font-size:1.02rem;">Digital KYC &amp; E-Sign</h3>
+                  <span class="status-pill hit">&#10003; Demo State</span>
                 </div>
                 <div class="kv-row">
-                  <span style="color:var(--text-muted);">PAN Verification</span>
-                  <span class="mono" style="font-weight:700;">Verified (ABCDE••••F)</span>
+                  <span style="color:var(--text-muted);">PAN Check</span>
+                  <span class="mono" style="font-weight:700;">ABCDE••••F</span>
                 </div>
                 <div class="kv-row">
                   <span style="color:var(--text-muted);">Risk Profile</span>
-                  <span class="mono" style="font-weight:700;">Moderate-High (78/100)</span>
+                  <span class="mono" style="font-weight:700;">Mod-High (78/100)</span>
                 </div>
                 <div class="kv-row">
-                  <span style="color:var(--text-muted);">Agreement E-Sign</span>
-                  <span class="mono" style="font-weight:700;">18 Dec 2026, 10:42 IST</span>
+                  <span style="color:var(--text-muted);">MITC E-Sign</span>
+                  <span class="mono" style="font-weight:700;">18 Dec 2026</span>
                 </div>
               </div>
 
               <div class="audit-card">
-                <h3 style="margin:0 0 8px; font-size:1.05rem;">SEBI Reg. 25 Audit Shield</h3>
-                <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
-                  Timestamped research logs, suitability scoring, and watermarked dossier audit
-                  records built directly into the client workflow.
+                <h3 style="margin:0 0 6px; font-size:1.02rem;">SEBI Reg. 25 Audit Shield</h3>
+                <p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">
+                  Timestamped research logs, Investor Charter, SCORES/SmartODR links, and watermarked PDF controls.
                 </p>
               </div>
             </aside>
@@ -165,38 +174,124 @@
         </div>
       </section>
 
-      <!-- 3. Asymmetric Editorial Philosophy Split -->
+      <!-- 3. Research Methodology (Dual-Filter Scorecard + Sample Call Breakout Chart) -->
       <section class="section" style="background:var(--bg-surface); border-block:1px solid var(--border-subtle);">
-        <div class="container editorial-split">
-          <div class="editorial-photo-frame">
-            <img
-              src="./assets/desk-research.jpg"
-              alt="Overhead editorial view of bound ivory-paper equity dossiers on a dark slate research desk"
-              loading="lazy"
-            />
-          </div>
-          <div>
-            <span class="kicker">RESEARCH METHODOLOGY</span>
-            <h2 class="section-title">Balance-Sheet Forensics Meets Stage-2 Structure</h2>
-            <p class="section-subtitle" style="margin-bottom:20px;">
-              We reject unverified market chatter. Every idea passes a dual filter: cash-flow
-              integrity and governance screening on the fundamental side, paired with institutional
-              accumulation footprints on the technical side.
-            </p>
-            <div class="grid-2" style="gap:16px;">
-              <div style="padding:16px; border-radius:12px; background:var(--bg-canvas); border:1px solid var(--border-subtle);">
-                <div class="kicker" style="margin-bottom:6px;">01 · FUNDAMENTAL</div>
-                <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
-                  ROCE decomposition, CFO-to-PAT conversion, and working-capital stress checks before
-                  any initiation note.
-                </p>
+        <div class="container">
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:28px;">
+            <div>
+              <span class="kicker">RESEARCH METHODOLOGY</span>
+              <h2 class="section-title">Balance-Sheet Forensics Meets Stage-2 Structure</h2>
+              <p class="section-subtitle">
+                Every coverage idea clears two gates: cash-flow quality on fundamentals and clear
+                accumulation footprints on price action.
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <div style="padding:12px 16px; border-radius:12px; background:var(--bg-canvas); border:1px solid var(--border-subtle); max-width:260px;">
+                <div class="kicker" style="margin-bottom:4px;">01 · FUNDAMENTAL</div>
+                <p style="margin:0; font-size:0.82rem; color:var(--text-secondary);">ROCE trends, CFO-to-PAT checks, and governance screens.</p>
               </div>
-              <div style="padding:16px; border-radius:12px; background:var(--bg-canvas); border:1px solid var(--border-subtle);">
-                <div class="kicker" style="margin-bottom:6px;">02 · RISK CONTROL</div>
-                <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
-                  Pre-defined entry zones, explicit invalidation levels (Hard SL), and strict
-                  position-sizing bands.
-                </p>
+              <div style="padding:12px 16px; border-radius:12px; background:var(--bg-canvas); border:1px solid var(--border-subtle); max-width:260px;">
+                <div class="kicker" style="margin-bottom:4px;">02 · RISK CONTROL</div>
+                <p style="margin:0; font-size:0.82rem; color:var(--text-secondary);">Defined entry ranges, hard stop-losses, and sizing bands.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="ui-preview-card" aria-label="Sample equity research desk breakout chart">
+              <div class="ui-preview-head">
+                <div>
+                  <div class="kicker">SAMPLE CALL · VR-2026-112</div>
+                  <div style="font-weight:800; font-size:1.05rem; margin-top:2px;">TRENT · Specialty Retail</div>
+                </div>
+                <span class="status-pill hit">Target Hit +8.7%</span>
+              </div>
+
+              <div class="ui-preview-chart" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.75rem;">
+                  <span class="mono" style="color:var(--text-muted);">50-DMA Breakout Trend (Illustrative)</span>
+                  <span class="mono" style="color:var(--status-bull); font-weight:700;">R:R 1 : 2.4</span>
+                </div>
+                <svg viewBox="0 0 360 124" width="100%" height="124" role="img" aria-label="Illustrative equity breakout trend chart">
+                  <line x1="0" y1="24" x2="360" y2="24" stroke="#0b5d4b" stroke-opacity="0.28" stroke-dasharray="4 4" />
+                  <line x1="0" y1="90" x2="360" y2="90" stroke="#b91c1c" stroke-opacity="0.35" stroke-dasharray="4 4" />
+                  <path d="M8,78 L48,70 L88,74 L128,62 L168,66 L208,48 L248,52 L288,34 L328,26 L352,20 L352,90 L8,90 Z" fill="#0b5d4b" fill-opacity="0.1" />
+                  <polyline points="8,78 48,70 88,74 128,62 168,66 208,48 248,52 288,34 328,26 352,20" fill="none" stroke="#0b5d4b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="208" cy="48" r="4" fill="#0b5d4b" />
+                  <circle cx="352" cy="20" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+                  <text x="10" y="17" font-family="IBM Plex Mono, monospace" font-size="9" fill="#0b5d4b">TARGET ₹7,100</text>
+                  <text x="10" y="109" font-family="IBM Plex Mono, monospace" font-size="9" fill="#b91c1c">HARD SL ₹6,340</text>
+                </svg>
+              </div>
+
+              <div class="ui-preview-grid">
+                <div class="ui-mini-stat">
+                  <div class="call-label">Entry Zone</div>
+                  <div class="mono" style="font-weight:700; font-size:0.86rem;">₹6,520-6,580</div>
+                </div>
+                <div class="ui-mini-stat">
+                  <div class="call-label">Sample CMP</div>
+                  <div class="mono" style="font-weight:700; font-size:0.86rem; color:var(--status-bull);">₹7,120.00</div>
+                </div>
+                <div class="ui-mini-stat">
+                  <div class="call-label">Horizon</div>
+                  <div class="mono" style="font-weight:700; font-size:0.86rem;">4-8 Weeks</div>
+                </div>
+              </div>
+
+              <div class="ui-preview-meta">
+                <span class="mono">&#10003; Watermarked PDF Ready</span>
+                <span class="mono">SHA-256 · Reg. 25 Logged</span>
+              </div>
+            </div>
+
+            <div class="methodology-card" aria-label="Dual-filter research screening matrix" style="justify-content:space-between;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kicker">DUAL-FILTER SCORECARD</span>
+                <span class="mono" style="font-size:0.74rem; color:var(--text-muted);">Illustrative Metrics</span>
+              </div>
+
+              <div class="metric-bar-row">
+                <div class="metric-bar-label">
+                  <span>ROCE Consistency (5Y Avg)</span>
+                  <span class="mono" style="color:var(--accent-primary);">24.6%</span>
+                </div>
+                <div class="metric-bar-track"><div class="metric-bar-fill" style="width:82%;"></div></div>
+              </div>
+
+              <div class="metric-bar-row">
+                <div class="metric-bar-label">
+                  <span>CFO-to-PAT Conversion</span>
+                  <span class="mono" style="color:var(--accent-primary);">91%</span>
+                </div>
+                <div class="metric-bar-track"><div class="metric-bar-fill" style="width:91%;"></div></div>
+              </div>
+
+              <div class="metric-bar-row">
+                <div class="metric-bar-label">
+                  <span>Relative Strength vs. Nifty 500</span>
+                  <span class="mono" style="color:var(--accent-primary);">Top Decile</span>
+                </div>
+                <div class="metric-bar-track"><div class="metric-bar-fill" style="width:88%;"></div></div>
+              </div>
+
+              <div class="stage-chart-box">
+                <div style="display:flex; justify-content:space-between; font-size:0.74rem; margin-bottom:6px;">
+                  <span class="mono" style="color:var(--text-muted);">Stage-2 Base &amp; Pivot</span>
+                  <span class="mono" style="color:var(--status-bull); font-weight:700;">Accumulation</span>
+                </div>
+                <svg viewBox="0 0 320 68" width="100%" height="68" role="img" aria-label="Illustrative stage 2 consolidation bars">
+                  <rect x="8" y="38" width="22" height="24" rx="3" fill="#0b5d4b" fill-opacity="0.25" />
+                  <rect x="42" y="34" width="22" height="28" rx="3" fill="#0b5d4b" fill-opacity="0.32" />
+                  <rect x="76" y="42" width="22" height="20" rx="3" fill="#0b5d4b" fill-opacity="0.28" />
+                  <rect x="110" y="36" width="22" height="26" rx="3" fill="#0b5d4b" fill-opacity="0.4" />
+                  <rect x="144" y="30" width="22" height="32" rx="3" fill="#0b5d4b" fill-opacity="0.55" />
+                  <rect x="178" y="24" width="22" height="38" rx="3" fill="#0b5d4b" fill-opacity="0.7" />
+                  <rect x="212" y="18" width="22" height="44" rx="3" fill="#0b5d4b" fill-opacity="0.82" />
+                  <rect x="246" y="12" width="22" height="50" rx="3" fill="#0b5d4b" fill-opacity="0.92" />
+                  <rect x="280" y="6" width="22" height="56" rx="3" fill="#10b981" />
+                </svg>
               </div>
             </div>
           </div>
@@ -206,12 +301,11 @@
       <!-- 4. Sector Coverage Matrix -->
       <section class="section">
         <div class="container">
-          <div style="margin-bottom:28px;">
-            <span class="kicker">ACTIVE COVERAGE UNIVERSE</span>
-            <h2 class="section-title">Sectors &amp; Structural Themes Tracked</h2>
+          <div style="margin-bottom:24px;">
+            <span class="kicker">COVERAGE UNIVERSE</span>
+            <h2 class="section-title">Sectors &amp; Structural Themes</h2>
             <p class="section-subtitle">
-              Focused coverage across 6 high-ROCE Indian industrial, healthcare, financial, and
-              digital engineering verticals.
+              Sample coverage across 6 high-ROCE Indian industrial, healthcare, banking, and IT verticals.
             </p>
           </div>
           <div class="panel-card">
@@ -219,9 +313,9 @@
               <thead>
                 <tr>
                   <th>Sector Vertical</th>
-                  <th>Representative Coverage</th>
-                  <th>Desk Stance</th>
-                  <th>Active Ideas</th>
+                  <th>Sample Companies</th>
+                  <th>Stance</th>
+                  <th>Coverage</th>
                 </tr>
               </thead>
               <tbody id="home-sector-tbody"></tbody>
@@ -230,37 +324,55 @@
         </div>
       </section>
 
-      <!-- 5. 6-Step Transparent Onboarding Process -->
+      <!-- 5. 6-Step Onboarding Workflow -->
       <section class="section" style="background:var(--bg-surface); border-block:1px solid var(--border-subtle);">
         <div class="container">
-          <div style="margin-bottom:32px;">
-            <span class="kicker">TRANSPARENT WORKFLOW</span>
-            <h2 class="section-title">How Our Research Mandate Works</h2>
+          <div style="margin-bottom:28px;">
+            <span class="kicker">WORKFLOW</span>
+            <h2 class="section-title">How Onboarding &amp; Research Delivery Work</h2>
             <p class="section-subtitle">
-              From KRA KYC verification and MITC E-Sign to written conviction notes—you retain
-              100% control of your capital and demat execution.
+              KRA KYC, MITC E-Sign, and written research notes - clients keep full demat control.
             </p>
           </div>
           <div class="grid-3" id="home-process"></div>
         </div>
       </section>
 
-      <!-- 6. Testimonials + FAQ Split -->
+      <!-- 6. Built by vintushtech Solutions Band -->
       <section class="section">
         <div class="container">
-          <div style="margin-bottom:28px;">
-            <span class="kicker">SUBSCRIBER PERSPECTIVES</span>
-            <h2 class="section-title">Trusted by Disciplined Investors</h2>
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:26px;">
+            <div>
+              <span class="kicker">BUILT BY VINTUSHTECH</span>
+              <h2 class="section-title">Software &amp; Compliance Stack for SEBI RAs</h2>
+              <p class="section-subtitle">
+                Want a production website, client portal, or PDF DRM system like this demo for your own firm?
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a href="https://vintushtech.com/demos/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">More Live Demos &nearr;</a>
+              <a href="https://vintushtech.com/contact/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book a Consultation &rarr;</a>
+            </div>
           </div>
-          <div class="grid-3" id="home-testimonials" style="margin-bottom:56px;"></div>
+          <div class="grid-4" id="vintushtech-services"></div>
+        </div>
+      </section>
+
+      <!-- 7. Testimonials & FAQ -->
+      <section class="section" style="background:var(--bg-surface); border-top:1px solid var(--border-subtle);">
+        <div class="container">
+          <div style="margin-bottom:24px;">
+            <span class="kicker">SAMPLE TESTIMONIALS</span>
+            <h2 class="section-title">Illustrative Subscriber Feedback</h2>
+          </div>
+          <div class="grid-3" id="home-testimonials" style="margin-bottom:48px;"></div>
 
           <div class="editorial-split" style="align-items:start;">
             <div>
-              <span class="kicker">FREQUENTLY ASKED</span>
-              <h2 class="section-title">Clarity Before You Subscribe</h2>
+              <span class="kicker">FAQ</span>
+              <h2 class="section-title">Key Questions Answered</h2>
               <p class="section-subtitle">
-                Straight answers on our fee-only structure, SEBI KYC mandate, and risk-management
-                rules.
+                Quick clarity on fee-only pricing, mandatory KYC, and hard stop-loss rules.
               </p>
             </div>
             <div class="accordion-list" id="home-faqs"></div>

@@ -3,7 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Live Calls &amp; Research Vault — Vajra Equity Research</title>
+    <title>Research Vault | SEBI Research Analyst (RA) Website Demo | Built by vintushtech</title>
+    <meta
+      name="description"
+      content="Explore sample research calls and watermarked dossiers in this SEBI Research Analyst (RA) website demo with Investor Charter and SCORES / SMART ODR links by vintushtech."
+    />
+    <meta property="og:title" content="Research Vault | SEBI Research Analyst (RA) Website Demo | Built by vintushtech" />
+    <meta
+      property="og:description"
+      content="SEBI Research Analyst (RA) website demo showcasing call archives, PDF DRM dossiers, Investor Charter, and SCORES / SMART ODR disclosures by vintushtech."
+    />
+    <meta property="og:image" content="https://vintushtech.com/static/website/images/favicon-64.png" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/x-icon" href="https://vintushtech.com/static/website/images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="64x64" href="https://vintushtech.com/static/website/images/favicon-64.png" />
+    <link rel="apple-touch-icon" href="https://vintushtech.com/static/website/images/favicon-64.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,28 +34,29 @@
     <main>
       <section class="subpage-hero">
         <div class="container">
-          <span class="kicker">INSTITUTIONAL CALL TERMINAL</span>
-          <h1 class="section-title" style="color:#ffffff;">Live Calls &amp; Research Vault</h1>
+          <div class="vt-eyebrow-row">
+            <span class="kicker">CALL TERMINAL &amp; ARCHIVE</span>
+            <a href="https://vintushtech.com/" target="_blank" rel="noopener noreferrer" class="vt-badge vt-badge-dark">Built by vintushtech &nearr;</a>
+          </div>
+          <h1 class="section-title" style="color:#ffffff;">Research Calls &amp; Dossier Vault</h1>
           <p>
-            Every recommendation is issued in writing with explicit entry zones, target prices, hard
-            stop-losses, and archived conviction dossiers.
+            Sample recommendations logged with entry zones, targets, hard stop-losses, and watermarked PDF dossier previews.
           </p>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <!-- Performance & Risk Summary Strip -->
-          <div class="indices-grid" style="margin-bottom:28px;">
+          <div class="indices-grid" style="margin-bottom:26px;">
             <div class="index-card">
-              <div class="index-symbol">CLOSED CALLS (FY26–27)</div>
+              <div class="index-symbol">CLOSED CALLS (FY26-27)</div>
               <div class="index-price">68.4%</div>
-              <div class="index-meta">Historical Target Hit Rate (Illustrative)</div>
+              <div class="index-meta">Illustrative Hit Rate</div>
             </div>
             <div class="index-card">
-              <div class="index-symbol">AVERAGE RISK : REWARD</div>
+              <div class="index-symbol">AVG RISK : REWARD</div>
               <div class="index-price">1 : 2.4</div>
-              <div class="index-meta">Asymmetric Payoff Mandate</div>
+              <div class="index-meta">Sample Payoff Ratio</div>
             </div>
             <div class="index-card">
               <div class="index-symbol">AVG SWING HORIZON</div>
@@ -49,7 +64,7 @@
               <div class="index-meta">BO Beast &amp; Swing Sniper</div>
             </div>
             <div class="index-card">
-              <div class="index-symbol">PUBLISHED DOSSIERS</div>
+              <div class="index-symbol">ARCHIVED DOSSIERS</div>
               <div class="index-price">42 Reports</div>
               <div class="index-meta">Watermarked PDF Archive</div>
             </div>
@@ -66,7 +81,7 @@
               <button type="button" class="filter-pill" data-vault-filter="Value Hunter">Value Hunter</button>
             </div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-              <span id="live-sync-badge" class="sebi-pill-mini">Syncing live prices...</span>
+              <span id="live-sync-badge" class="sebi-pill-mini">Illustrative Snapshot</span>
               <button type="button" id="refresh-live-btn" class="btn btn-outline" style="min-height:38px; padding:6px 12px; font-size:0.8rem;">
                 &#8635; Refresh
               </button>
@@ -74,7 +89,7 @@
                 type="search"
                 id="vault-search"
                 class="search-input"
-                placeholder="Search symbol, company, or sector..."
+                placeholder="Search symbol or sector..."
                 aria-label="Search research calls"
               />
             </div>
@@ -88,13 +103,17 @@
 
       <section class="section" style="background:var(--bg-surface); border-top:1px solid var(--border-subtle);">
         <div class="container">
-          <div style="margin-bottom:28px;">
-            <span class="kicker">WATERMARKED DOSSIERS</span>
-            <h2 class="section-title">Sector Deep-Dives &amp; Initiation Notes</h2>
-            <p class="section-subtitle">
-              Long-form institutional research notes stamped with client-specific watermarks and
-              archived under SEBI Reg. 25.
-            </p>
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:24px;">
+            <div>
+              <span class="kicker">WATERMARKED DOSSIERS</span>
+              <h2 class="section-title">Sector Deep-Dives &amp; Initiation Notes</h2>
+              <p class="section-subtitle">
+                Sample PDF reports demonstrating client-specific watermarking and Reg. 25 archiving.
+              </p>
+            </div>
+            <a href="https://vintushtech.com/services/pdf-drm-research-analysts/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              PDF DRM Protection &nearr;
+            </a>
           </div>
           <div class="grid-3" id="vault-dossiers-grid"></div>
         </div>

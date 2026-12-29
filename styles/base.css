@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vajra Equity Research — v2 Base Layout, Fixed Top Chrome & Typography
+   Vajra Equity Research - Base Layout, Top Demo Strip, Header & Footer
    ========================================================================== */
 
 *,
@@ -20,7 +20,7 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  line-height: 1.62;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -67,11 +67,11 @@ button {
 }
 
 .section {
-  padding-block: clamp(52px, 6.5vw, 92px);
+  padding-block: clamp(48px, 6vw, 84px);
 }
 
 .section-tight {
-  padding-block: clamp(32px, 4vw, 56px);
+  padding-block: clamp(28px, 3.5vw, 48px);
 }
 
 /* Editorial Typography */
@@ -82,15 +82,15 @@ button {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--accent-primary);
 }
 
 .section-title {
-  margin: 10px 0 12px;
+  margin: 10px 0 10px;
   font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -98,19 +98,87 @@ button {
 
 .section-subtitle {
   margin: 0;
-  max-width: 66ch;
+  max-width: 62ch;
   color: var(--text-secondary);
-  font-size: clamp(0.95rem, 1.2vw, 1.06rem);
+  font-size: clamp(0.94rem, 1.15vw, 1.04rem);
 }
 
 /* ==========================================================================
-   1. Top Investor Complaints Bar (Fixed Spacing & Zero Clipping)
+   0. Official vintushtech Demo Disclaimer Strip
+   ========================================================================== */
+.demo-strip {
+  background: #0b5d4b;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.demo-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-block: 8px;
+}
+
+.demo-strip-text {
+  margin: 0;
+  color: #f0fdf9;
+  font-size: 0.79rem;
+}
+
+.demo-strip-text a {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.demo-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.demo-strip-link {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #d1fae5;
+  white-space: nowrap;
+}
+.demo-strip-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.demo-strip-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: #064e3b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.demo-strip-cta:hover {
+  background: #ecfdf5;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   1. Top Investor Complaints Bar
    ========================================================================== */
 .complaints-bar {
   background: #0d0f12;
   color: #d1d5db;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   line-height: 1.4;
 }
 
@@ -119,15 +187,15 @@ button {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 20px;
-  padding-block: 9px;
+  gap: 6px 18px;
+  padding-block: 8px;
 }
 
 .complaints-metrics {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 16px;
+  gap: 5px 14px;
   min-width: 0;
 }
 
@@ -135,14 +203,14 @@ button {
   font-family: var(--font-mono);
   font-weight: 600;
   color: #34d399;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   white-space: nowrap;
 }
 
 .complaint-stat {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
   color: #9ca3af;
 }
@@ -170,7 +238,7 @@ button {
   background: var(--carbon-bg);
   color: #9ca3af;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
 }
 
 .utility-bar-inner {
@@ -179,7 +247,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  padding-block: 8px;
+  padding-block: 7px;
 }
 
 .utility-contacts {
@@ -269,28 +337,41 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 68px;
+  min-height: 66px;
 }
 
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   flex-shrink: 0;
 }
 
-.brand-crest {
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+.brand-logo-link:hover {
+  transform: scale(1.04);
+}
+
+.brand-logo-img {
   width: 38px;
   height: 38px;
-  border-radius: 8px;
-  background: var(--accent-primary);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 1.3rem;
-  letter-spacing: -0.02em;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 1px;
+  border: 1px solid rgba(16, 18, 20, 0.1);
+}
+
+.brand-logo-img-sm {
+  width: 32px;
+  height: 32px;
 }
 
 .brand-text {
@@ -300,7 +381,7 @@ button {
 }
 
 .brand-name {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -319,12 +400,12 @@ button {
 }
 
 .nav-link {
-  padding: 7px 13px;
+  padding: 7px 12px;
   border-radius: var(--radius-pill);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-secondary);
-  transition: background 0.18s var(--ease-out), color 0.18s var(--ease-out);
+  transition: background 0.15s ease, color 0.15s ease;
   white-space: nowrap;
 }
 
@@ -393,7 +474,7 @@ button {
   backdrop-filter: blur(4px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.2s ease;
 }
 
 .mobile-drawer-backdrop.open {
@@ -416,8 +497,9 @@ button {
   flex-direction: column;
   gap: 20px;
   transform: translateX(100%);
-  transition: transform 0.26s var(--ease-out);
+  transition: transform 0.22s var(--ease-out);
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .mobile-drawer.open {
@@ -428,13 +510,27 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-drawer-head .brand-lockup {
+  min-width: 0;
+  flex: 1;
+  flex-shrink: 1;
+}
+
+.mobile-drawer-head .brand-name {
+  font-size: 0.82rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .mobile-drawer-close {
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   border-radius: var(--radius-sm);
   background: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
@@ -479,7 +575,7 @@ button {
   font-size: 0.9rem;
   font-weight: 600;
   border: 1px solid transparent;
-  transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
 .btn:active {
@@ -514,13 +610,13 @@ button {
 }
 
 /* ==========================================================================
-   5. SEBI-Compliant Footer
+   5. Footer & Official Demo Disclaimer
    ========================================================================== */
 .site-footer {
   background: var(--carbon-bg);
   color: #d1d5db;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: clamp(48px, 6vw, 72px);
+  padding-top: clamp(44px, 5.5vw, 68px);
   padding-bottom: 32px;
 }
 
@@ -528,7 +624,7 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   gap: 32px;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
 }
 
 @media (min-width: 640px) {
@@ -539,7 +635,7 @@ button {
 
 @media (min-width: 1024px) {
   .footer-grid {
-    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    grid-template-columns: 1.4fr 1fr 1fr 1.25fr;
   }
 }
 
@@ -560,7 +656,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
 }
 
 .footer-links a {
@@ -570,15 +666,32 @@ button {
   color: #ffffff;
 }
 
+.footer-demo-disclaimer {
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(11, 93, 75, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #ecfdf5;
+  margin-bottom: 14px;
+}
+
+.footer-demo-disclaimer a {
+  color: #6ee7b7;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .footer-disclaimer {
-  padding: 18px 20px;
+  padding: 14px 18px;
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.78rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: #9ca3af;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .footer-bottom {
@@ -587,8 +700,8 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.78rem;
-  color: #6b7280;
+  color: #9ca3af;
 }

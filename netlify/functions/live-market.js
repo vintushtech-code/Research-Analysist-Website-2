@@ -1,6 +1,6 @@
 /**
  * Netlify Serverless Function: /api/live-market
- * Zero external dependencies — uses native Node 18+/20+ fetch.
+ * Zero external dependencies - uses native Node 18+/20+ fetch.
  * Returns live NSE/BSE indices & stock quotes in the exact format expected by scripts/app.js.
  */
 

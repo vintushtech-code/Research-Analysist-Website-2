@@ -17,7 +17,7 @@ export function openThesisModal(callId) {
     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:16px;">
       <div>
         <span class="kicker">${call.id} · ${call.desk}</span>
-        <h2 class="serif-title" style="margin:6px 0 4px; font-size:1.6rem;">${call.symbol} — ${call.company}</h2>
+        <h2 class="serif-title" style="margin:6px 0 4px; font-size:1.6rem;">${call.symbol} - ${call.company}</h2>
         <span style="font-size:0.85rem; color:var(--text-muted);">${call.sector} · Published ${call.date}</span>
       </div>
       <button type="button" id="close-thesis-modal" class="mobile-drawer-close" aria-label="Close modal">&times;</button>
@@ -29,7 +29,7 @@ export function openThesisModal(callId) {
         <div class="mono" style="font-weight:700;">${call.entryRange}</div>
       </div>
       <div style="padding:12px 14px; border-radius:10px; background:var(--bg-surface-alt);">
-        <div class="call-label">Live CMP (${call.delta})</div>
+        <div class="call-label">Sample CMP (${call.delta})</div>
         <div class="mono" style="font-weight:700; color:${call.up ? "var(--status-bull)" : "var(--status-bear)"};">${call.liveCmp}</div>
       </div>
       <div style="padding:12px 14px; border-radius:10px; background:var(--bg-surface-alt);">
@@ -48,7 +48,7 @@ export function openThesisModal(callId) {
     </div>
 
     <p style="font-size:0.76rem; color:var(--text-muted); margin:0;">
-      <strong>SEBI Reg. 25 Notice:</strong> Issued by ${SITE_CONFIG.regulatory.registeredName} (${SITE_CONFIG.regulatory.sebiRegNo}). Execute only in your own demat account with strict adherence to the stated Hard SL.
+      <strong>Illustrative Demo Notice:</strong> Sample Reg. 25 research note built by <a href="${SITE_CONFIG.vintushtech.homeUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary); font-weight:600;">vintushtech</a>. Not real investment advice.
     </p>
   `;
 
@@ -62,9 +62,17 @@ document.getElementById("thesis-modal-backdrop")?.addEventListener("click", (e) 
   if (e.target.id === "thesis-modal-backdrop") e.target.classList.remove("open");
 });
 
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    document.getElementById("thesis-modal-backdrop")?.classList.remove("open");
+  }
+});
+
 /* ==========================================================================
    Live Market Sync Engine (/api/live-market)
    ========================================================================== */
+let liveFeedAvailable = true;
+
 function formatINR(num) {
   return "₹" + Number(num).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
@@ -74,15 +82,25 @@ function formatIndex(num) {
 }
 
 async function syncLiveMarketPrices(force = false, onUpdated = null) {
+  if (!force && !liveFeedAvailable) return;
   const badge = document.getElementById("live-sync-badge");
   if (badge) badge.textContent = "Syncing live prices...";
 
-  try {
-    const res = await fetch(`/api/live-market${force ? "?force=1" : ""}`, { cache: "no-store" });
-    if (!res.ok) throw new Error("Live feed unavailable");
-    const data = await res.json();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
 
-    // Update Market Indices
+  try {
+    const res = await fetch(`/api/live-market${force ? "?force=1" : ""}`, {
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      liveFeedAvailable = false;
+      throw new Error("Live feed unavailable");
+    }
+    const data = await res.json();
+    liveFeedAvailable = true;
+
     if (data.indices) {
       SITE_CONFIG.marketIndices.forEach((idx) => {
         const live = data.indices[idx.symbol];
@@ -96,7 +114,6 @@ async function syncLiveMarketPrices(force = false, onUpdated = null) {
       });
     }
 
-    // Update Research Calls Live CMP & Delta
     if (data.stocks) {
       SITE_CONFIG.researchCalls.forEach((call) => {
         const live = data.stocks[call.symbol];
@@ -112,12 +129,14 @@ async function syncLiveMarketPrices(force = false, onUpdated = null) {
     }
     if (typeof onUpdated === "function") onUpdated();
   } catch {
-    if (badge) badge.textContent = "Snapshot Mode (Offline)";
+    if (badge) badge.textContent = "Illustrative Snapshot";
+  } finally {
+    clearTimeout(timer);
   }
 }
 
 /* ==========================================================================
-   Helper: Render Research Call Row
+   Helper: Render Research Call Row & vintushtech Services
    ========================================================================== */
 function renderCallRow(call) {
   const statusClass =
@@ -133,7 +152,7 @@ function renderCallRow(call) {
         <div class="mono" style="font-weight:600;">${call.entryRange}</div>
       </div>
       <div>
-        <div class="call-label">Live CMP</div>
+        <div class="call-label">Sample CMP</div>
         <div class="mono" style="font-weight:700;">${call.liveCmp}</div>
       </div>
       <div>
@@ -148,6 +167,20 @@ function renderCallRow(call) {
       </div>
     </article>
   `;
+}
+
+function bindCallRowInteractions(container) {
+  if (!container) return;
+  container.querySelectorAll("[data-call-id]").forEach((el) => {
+    const open = () => openThesisModal(el.dataset.callId);
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
 }
 
 /* ==========================================================================
@@ -165,7 +198,7 @@ if (pageKey === "home") {
         <div class="index-card">
           <div class="index-head">
             <span class="index-symbol">${idx.symbol}</span>
-            <span class="delta-badge ${idx.up ? "up" : "down"}">${idx.up ? "↗ UP" : "↘ DOWN"} ${idx.delta}</span>
+            <span class="delta-badge ${idx.up ? "up" : "down"}">${idx.up ? "↗" : "↘"} ${idx.delta}</span>
           </div>
           <div class="index-price">${idx.price}</div>
           <div class="index-meta">${idx.points}</div>
@@ -176,9 +209,7 @@ if (pageKey === "home") {
 
     if (snapshotEl) {
       snapshotEl.innerHTML = SITE_CONFIG.researchCalls.slice(0, 5).map(renderCallRow).join("");
-      snapshotEl.querySelectorAll("[data-call-id]").forEach((el) => {
-        el.addEventListener("click", () => openThesisModal(el.dataset.callId));
-      });
+      bindCallRowInteractions(snapshotEl);
     }
   };
 
@@ -231,9 +262,24 @@ if (pageKey === "home") {
         (p) => `
       <div class="feature-card">
         <span class="kicker">STEP ${p.step}</span>
-        <h3 style="margin:0; font-size:1.08rem;">${p.title}</h3>
+        <h3 style="margin:0; font-size:1.06rem;">${p.title}</h3>
         <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">${p.description}</p>
       </div>`
+      )
+      .join("");
+  }
+
+  const vtServicesEl = document.getElementById("vintushtech-services");
+  if (vtServicesEl) {
+    vtServicesEl.innerHTML = SITE_CONFIG.vintushtech.services
+      .map(
+        (s) => `
+      <article class="feature-card vt-service-card">
+        <span class="kicker">${s.tag}</span>
+        <h3 style="margin:0; font-size:1.06rem;">${s.title}</h3>
+        <p style="margin:0; font-size:0.86rem; color:var(--text-secondary); flex:1;">${s.description}</p>
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="vt-service-link">${s.ctaLabel} &nearr;</a>
+      </article>`
       )
       .join("");
   }
@@ -244,11 +290,11 @@ if (pageKey === "home") {
       .map(
         (t) => `
       <blockquote class="feature-card" style="margin:0;">
-        <div style="color:var(--accent-primary); font-family:var(--font-serif); font-size:2rem; line-height:1;">&ldquo;</div>
-        <p style="margin:0; font-size:0.94rem; color:var(--text-secondary); flex:1;">${t.quote}</p>
-        <footer style="padding-top:12px; border-top:1px solid var(--border-subtle);">
-          <div style="font-weight:700; font-size:0.92rem;">${t.author}</div>
-          <div style="font-size:0.78rem; color:var(--text-muted);">${t.role}</div>
+        <div style="color:var(--accent-primary); font-family:var(--font-serif); font-size:1.85rem; line-height:1;">&ldquo;</div>
+        <p style="margin:0; font-size:0.92rem; color:var(--text-secondary); flex:1;">${t.quote}</p>
+        <footer style="padding-top:10px; border-top:1px solid var(--border-subtle);">
+          <div style="font-weight:700; font-size:0.9rem;">${t.author}</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">${t.role}</div>
         </footer>
       </blockquote>`
       )
@@ -302,7 +348,7 @@ if (pageKey === "desks") {
             ${d.deliverables.map((item) => `<li>${item}</li>`).join("")}
           </ul>
           <a href="portal.html#onboarding" class="btn ${i === 1 ? "btn-primary" : "btn-outline"}" style="width:100%;">
-            Start KYC &amp; Subscribe &rarr;
+            Preview KYC Flow &rarr;
           </a>
         </article>`;
       })
@@ -321,10 +367,10 @@ if (pageKey === "desks") {
   const matrixBody = document.getElementById("desks-matrix-tbody");
   if (matrixBody) {
     const rows = [
-      ["Typical Holding Horizon", "2–6 Weeks", "4–12 Weeks", "12–24 Months", "All Horizons"],
-      ["Research Frequency", "3–5 setups/mo", "4–6 mandates/mo", "12–15 dossiers/yr", "All Desks Combined"],
-      ["Max Concurrent Open Calls", "6 Positions", "8 Positions", "12–15 Holdings", "Full Coverage"],
-      ["Hard Stop-Loss Discipline", "Mandatory", "Mandatory", "Thesis-Drift Review", "Mandatory"],
+      ["Holding Horizon", "2-6 Weeks", "4-12 Weeks", "12-24 Months", "All Horizons"],
+      ["Research Cadence", "3-5 setups/mo", "4-6 mandates/mo", "12-15 dossiers/yr", "All Desks Combined"],
+      ["Max Open Calls", "6 Positions", "8 Positions", "12-15 Holdings", "Full Coverage"],
+      ["Stop-Loss Rule", "Mandatory", "Mandatory", "Thesis Review", "Mandatory"],
       ["Annual Fee (+18% GST)", "₹14,999", "₹19,999", "₹17,999", "₹34,999 (Save ₹17,998)"],
     ];
     matrixBody.innerHTML = rows
@@ -370,9 +416,7 @@ if (pageKey === "vault") {
       ? filtered.map(renderCallRow).join("")
       : `<div style="padding:28px; text-align:center; color:var(--text-muted);">No research calls match your current filter.</div>`;
 
-    vaultList.querySelectorAll("[data-call-id]").forEach((el) => {
-      el.addEventListener("click", () => openThesisModal(el.dataset.callId));
-    });
+    bindCallRowInteractions(vaultList);
   };
 
   document.querySelectorAll("[data-vault-filter]").forEach((btn) => {
@@ -396,10 +440,10 @@ if (pageKey === "vault") {
       <article class="feature-card">
         <span class="kicker">${doc.category} · ${doc.date}</span>
         <h3 class="serif-title" style="margin:0; font-size:1.25rem;">${doc.title}</h3>
-        <p style="margin:0; font-size:0.9rem; color:var(--text-secondary); flex:1;">${doc.summary}</p>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border-subtle);">
-          <span class="mono" style="font-size:0.76rem; color:var(--text-muted);">${doc.pages}</span>
-          <a href="portal.html" class="complaints-link" style="color:var(--accent-primary);">Unlock in Portal &rarr;</a>
+        <p style="margin:0; font-size:0.88rem; color:var(--text-secondary); flex:1;">${doc.summary}</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+          <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">${doc.pages}</span>
+          <a href="portal.html" class="complaints-link" style="color:var(--accent-primary);">View in Portal &rarr;</a>
         </div>
       </article>`
       )
@@ -422,7 +466,7 @@ if (pageKey === "academy") {
         (c) => `
       <article class="feature-card ${c.featured ? "featured" : ""}">
         <span class="kicker">${c.code}</span>
-        <h2 class="serif-title" style="margin:0; font-size:1.4rem;">${c.title}</h2>
+        <h2 class="serif-title" style="margin:0; font-size:1.4rem; min-height:2.4em;">${c.title}</h2>
         <div class="mono" style="font-size:0.82rem; color:var(--text-muted);">${c.duration}</div>
         <div style="padding-block:12px; border-block:1px solid var(--border-subtle);">
           <span class="mono" style="font-size:1.9rem; font-weight:800;">${c.price}</span>
@@ -432,7 +476,7 @@ if (pageKey === "academy") {
           ${c.highlights.map((h) => `<li>${h}</li>`).join("")}
         </ul>
         <a href="portal.html#onboarding" class="btn ${c.featured ? "btn-primary" : "btn-outline"}" style="width:100%;">
-          Apply for Cohort &rarr;
+          Preview Enrollment &rarr;
         </a>
       </article>`
       )
@@ -475,9 +519,15 @@ if (pageKey === "portal") {
   wizardForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     if (wizardStatus) {
-      wizardStatus.style.display = "block";
-      wizardStatus.textContent =
-        "Enquiry & KRA pre-check logged. Our compliance desk will send your MITC E-Sign link to your registered email within 2 business hours.";
+      wizardStatus.style.display = "flex";
+      wizardStatus.innerHTML = `
+        <div>
+          <strong>Demo Form Notice -</strong> No data was submitted because this is a static demo built by <strong>vintushtech</strong>. Want a live KYC &amp; client portal for your RA firm?
+        </div>
+        <a href="${SITE_CONFIG.vintushtech.contactUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; min-height:40px; font-size:0.84rem;">
+          Contact vintushtech &rarr;
+        </a>
+      `;
     }
     wizardForm.reset();
   });
